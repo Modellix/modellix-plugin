@@ -26,6 +26,7 @@ class RepositoryTests(unittest.TestCase):
         expected = read_json("package.json")["version"]
         versions = {
             read_json("plugin.json")["version"],
+            read_json(".antigravity-plugin/plugin.json")["version"],
             read_json(".plugin/plugin.json")["version"],
             read_json(".cursor-plugin/plugin.json")["version"],
             read_json(".claude-plugin/plugin.json")["version"],
@@ -156,6 +157,29 @@ class RepositoryTests(unittest.TestCase):
                     self.assertEqual(servers[name]["type"], transport)
                     self.assertEqual(servers[name]["url"], url)
                     self.assertNotIn("headers", servers[name])
+
+    def test_antigravity_mcp_scopes_api_key_to_authenticated_servers(self):
+        portable = read_json("mcp.json")["mcpServers"]
+        native = read_json("mcp_config.json")
+        self.assertEqual(set(native), {"mcpServers"})
+        servers = native["mcpServers"]
+        self.assertEqual(set(servers), {"docs-search", "media-generation", "web-tools"})
+        self.assertEqual(
+            servers["docs-search"], {"url": portable["Modellix Docs Search"]["url"]}
+        )
+        bearer = "Bearer ${MODELLIX_API_KEY}"
+        media = servers["media-generation"]
+        self.assertEqual(media["url"], portable["Modellix Media Generation"]["url"])
+        self.assertEqual(media["headers"], {"Authorization": bearer})
+        web = servers["web-tools"]
+        self.assertEqual(web["command"], "node")
+        self.assertEqual(web["args"], [chr(36) + "{PLUGIN_ROOT}/scripts/antigravity_web_tools.mjs"])
+        self.assertEqual(web["env"], {"MODELLIX_WEB_TOOLS_AUTHORIZATION": bearer})
+        for server in (media, web):
+            self.assertEqual(
+                [variable["name"] for variable in server["variables"]],
+                ["MODELLIX_API_KEY"],
+            )
 
     def test_agent_skill_frontmatter_uses_standard_fields(self):
         skill_dirs = sorted(path.parent for path in (ROOT / "skills").glob("*/SKILL.md"))

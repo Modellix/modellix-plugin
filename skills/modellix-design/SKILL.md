@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires network access and Node.js 18.17+; Python 3.10+ enables automatic CLI updates and bundled helpers.
 metadata:
   author: Modellix
-  version: "4.14.2"
+  version: "4.15.0"
   modellix-primary-credential: MODELLIX_API_KEY
   modellix-hermes-tags: creative,image-generation,video-generation,audio-generation,speech-to-text,modellix,cli,api
 ---
@@ -32,7 +32,7 @@ This plugin exposes **Modellix Docs Search** (`https://docs.modellix.ai/mcp`). I
 
 **Modellix Media Generation** (`https://tool.modellix.ai/mcp/media`) is a separate server. It submits paid image, video, and audio tasks. The host attaches `Authorization: Bearer` from its own secret store. This repository does not put that header in `mcp.json`.
 
-**Modellix Web Tools** (`https://tool.modellix.ai/mcp`) is a separate server. It searches the public web (`modellix-ai/web-search`) and fetches public URLs (`modellix-ai/web-fetch`). Calls are billed. It does not submit image, video, or audio tasks, and it does not replace Docs Search or the CLI. The host attaches `Authorization: Bearer` from its own secret store. This repository does not put that header in `mcp.json`.
+**Modellix Web Tools** (`https://tool.modellix.ai/mcp`) is a separate server. It searches the public web (`modellix-ai/web-search`) and fetches public URLs (`modellix-ai/web-fetch`). Antigravity exposes those tools as `modellix_web_search` and `modellix_web_fetch`. Calls are billed. It does not submit image, video, or audio tasks, and it does not replace Docs Search or the CLI. The host attaches `Authorization: Bearer` from its own secret store. This repository does not put that header in `mcp.json`.
 
 When looking up product/API/install docs vs request-body schema:
 
