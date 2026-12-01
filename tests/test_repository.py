@@ -26,6 +26,7 @@ class RepositoryTests(unittest.TestCase):
         expected = read_json("package.json")["version"]
         versions = {
             read_json("plugin.json")["version"],
+            read_json(".antigravity-plugin/plugin.json")["version"],
             read_json(".plugin/plugin.json")["version"],
             read_json(".cursor-plugin/plugin.json")["version"],
             read_json(".claude-plugin/plugin.json")["version"],
@@ -156,6 +157,30 @@ class RepositoryTests(unittest.TestCase):
                     self.assertEqual(servers[name]["type"], transport)
                     self.assertEqual(servers[name]["url"], url)
                     self.assertNotIn("headers", servers[name])
+
+    def test_antigravity_mcp_uses_existing_endpoints_and_scopes_api_key(self):
+        portable = read_json("mcp.json")["mcpServers"]
+        native = read_json("mcp_config.json")
+        self.assertEqual(set(native), {"mcpServers"})
+        servers = native["mcpServers"]
+        self.assertEqual(set(servers), {"docs-search", "media-generation", "web-tools"})
+        self.assertEqual(
+            servers["docs-search"], {"url": portable["Modellix Docs Search"]["url"]}
+        )
+        for server_id, portable_name in (
+            ("media-generation", "Modellix Media Generation"),
+            ("web-tools", "Modellix Web Tools"),
+        ):
+            with self.subTest(server=server_id):
+                server = servers[server_id]
+                self.assertEqual(server["url"], portable[portable_name]["url"])
+                self.assertEqual(
+                    server["headers"], {"Authorization": "Bearer ${MODELLIX_API_KEY}"}
+                )
+                self.assertEqual(
+                    [variable["name"] for variable in server["variables"]],
+                    ["MODELLIX_API_KEY"],
+                )
 
     def test_agent_skill_frontmatter_uses_standard_fields(self):
         skill_dirs = sorted(path.parent for path in (ROOT / "skills").glob("*/SKILL.md"))

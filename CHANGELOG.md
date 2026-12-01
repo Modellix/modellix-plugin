@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. The format loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions use [Semantic Versioning](https://semver.org/).
 
+## [4.15.0] - 2026-12-01
+
+### Added
+
+- Add Google Antigravity support for all twelve skills and three MCP servers, with API key setup for Media Generation and Web Tools.
+
 ## [4.14.2] - 2026-11-09
 
 ### Fixed

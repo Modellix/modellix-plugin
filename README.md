@@ -125,6 +125,17 @@ codex plugin marketplace add Modellix/modellix-plugin
 
 Update: re-open `/plugins` and update, or re-add the marketplace and reinstall.
 
+#### Google Antigravity
+
+From the root of a cloned repository, install the plugin and list its components:
+
+```bash
+agy plugin install .
+agy plugin list
+```
+
+Enable **Modellix** from `/plugin` in the CLI or **Customizations > Installed** in the Antigravity app. Enter your Modellix API key when prompted to use Media Generation and Web Tools. Docs Search uses a public endpoint. [Modellix API Keys](https://www.modellix.ai/console/api-key)
+
 #### Cursor
 
 Official Marketplace (after approval):
@@ -362,9 +373,8 @@ export MODELLIX_API_KEY="your_api_key"
 
 - REST requires `MODELLIX_API_KEY`.
 - CLI may use the env var **or** a saved profile (`modellix-cli auth login` / `init`).
-- Modellix Media Generation needs the host to attach `Authorization: Bearer` to `https://tool.modellix.ai/mcp/media`. The plugin manifests declare the URL only. The Cursor `MODELLIX_API_KEY` variable does not automatically become that header.
-- Modellix Web Tools needs the host to attach `Authorization: Bearer` to `https://tool.modellix.ai/mcp`. The plugin manifests declare the URL only. The Cursor `MODELLIX_API_KEY` variable does not automatically become that header. Calls are billed.
-- In Cursor, the key can also be set as the `MODELLIX_API_KEY` plugin variable for the CLI and REST paths.
+- Modellix Media Generation and Web Tools use Bearer authentication. In Antigravity, the plugin uses the key entered during setup for both servers. Web Tools calls are billed.
+- In Cursor, the `MODELLIX_API_KEY` plugin variable configures the CLI and REST paths. Configure Bearer authentication separately for the remote MCP servers.
 - In Hermes, prefer `~/.hermes/.env` or a session environment variable.
 - Prefer session-only keys; persist only when you explicitly ask for it.
 - Never commit API keys or print them in logs.

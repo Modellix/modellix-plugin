@@ -1,0 +1,35 @@
+{
+  "mcpServers": {
+    "docs-search": {
+      "url": "https://docs.modellix.ai/mcp"
+    },
+    "media-generation": {
+      "url": "https://tool.modellix.ai/mcp/media",
+      "headers": {
+        "Authorization": "Bearer ${MODELLIX_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "MODELLIX_API_KEY",
+          "title": "Modellix API Key",
+          "description": "Enter your Modellix Console API key to connect Media Generation and Web Tools.",
+          "link": "https://www.modellix.ai/console/api-key"
+        }
+      ]
+    },
+    "web-tools": {
+      "url": "https://tool.modellix.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MODELLIX_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "MODELLIX_API_KEY",
+          "title": "Modellix API Key",
+          "description": "Enter your Modellix Console API key to connect Media Generation and Web Tools.",
+          "link": "https://www.modellix.ai/console/api-key"
+        }
+      ]
+    }
+  }
+}

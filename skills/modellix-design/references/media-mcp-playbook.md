@@ -2,7 +2,7 @@
 
 Use this playbook only when `modellix_submit_task` is available and the input is a prompt or a public URL. Endpoint: `https://tool.modellix.ai/mcp/media`. The server requires MCP **2026-07-28**. Older clients receive a protocol error; treat that as "this path is unavailable" and use the CLI.
 
-The host must attach `Authorization: Bearer <MODELLIX_API_KEY>`. This plugin does not store that header. `modellix_get_schema` is public and needs no key; the other tools do.
+The host must attach `Authorization: Bearer <MODELLIX_API_KEY>`. Antigravity resolves the header from the key entered during plugin setup. `modellix_get_schema` is public and needs no key. The other tools require the key.
 
 The server does not choose a model or estimate a price. Use the `provider/model` slug the user named. If they did not name one, ask before calling a tool.
 
