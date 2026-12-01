@@ -158,7 +158,7 @@ class RepositoryTests(unittest.TestCase):
                     self.assertEqual(servers[name]["url"], url)
                     self.assertNotIn("headers", servers[name])
 
-    def test_antigravity_mcp_uses_existing_endpoints_and_scopes_api_key(self):
+    def test_antigravity_mcp_scopes_api_key_to_authenticated_servers(self):
         portable = read_json("mcp.json")["mcpServers"]
         native = read_json("mcp_config.json")
         self.assertEqual(set(native), {"mcpServers"})
@@ -167,20 +167,19 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(
             servers["docs-search"], {"url": portable["Modellix Docs Search"]["url"]}
         )
-        for server_id, portable_name in (
-            ("media-generation", "Modellix Media Generation"),
-            ("web-tools", "Modellix Web Tools"),
-        ):
-            with self.subTest(server=server_id):
-                server = servers[server_id]
-                self.assertEqual(server["url"], portable[portable_name]["url"])
-                self.assertEqual(
-                    server["headers"], {"Authorization": "Bearer ${MODELLIX_API_KEY}"}
-                )
-                self.assertEqual(
-                    [variable["name"] for variable in server["variables"]],
-                    ["MODELLIX_API_KEY"],
-                )
+        bearer = "Bearer ${MODELLIX_API_KEY}"
+        media = servers["media-generation"]
+        self.assertEqual(media["url"], portable["Modellix Media Generation"]["url"])
+        self.assertEqual(media["headers"], {"Authorization": bearer})
+        web = servers["web-tools"]
+        self.assertEqual(web["command"], "node")
+        self.assertEqual(web["args"], [chr(36) + "{PLUGIN_ROOT}/scripts/antigravity_web_tools.mjs"])
+        self.assertEqual(web["env"], {"MODELLIX_WEB_TOOLS_AUTHORIZATION": bearer})
+        for server in (media, web):
+            self.assertEqual(
+                [variable["name"] for variable in server["variables"]],
+                ["MODELLIX_API_KEY"],
+            )
 
     def test_agent_skill_frontmatter_uses_standard_fields(self):
         skill_dirs = sorted(path.parent for path in (ROOT / "skills").glob("*/SKILL.md"))

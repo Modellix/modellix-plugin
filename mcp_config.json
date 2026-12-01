@@ -18,9 +18,12 @@
       ]
     },
     "web-tools": {
-      "url": "https://tool.modellix.ai/mcp",
-      "headers": {
-        "Authorization": "Bearer ${MODELLIX_API_KEY}"
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/antigravity_web_tools.mjs"
+      ],
+      "env": {
+        "MODELLIX_WEB_TOOLS_AUTHORIZATION": "Bearer ${MODELLIX_API_KEY}"
       },
       "variables": [
         {

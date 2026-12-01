@@ -134,7 +134,9 @@ agy plugin install .
 agy plugin list
 ```
 
-Enable **Modellix** from `/plugin` in the CLI or **Customizations > Installed** in the Antigravity app. Enter your Modellix API key when prompted to use Media Generation and Web Tools. Docs Search uses a public endpoint. [Modellix API Keys](https://www.modellix.ai/console/api-key)
+In the CLI, open `/plugin`, expand **Modellix**, and choose **Configure MCP servers**. In the Antigravity app, use **Customizations > Installed**. Enable the plugin and enter your Modellix API key for Media Generation and Web Tools. Docs Search uses a public endpoint. [Modellix API Keys](https://www.modellix.ai/console/api-key)
+
+Web Tools requires Node.js 18.17 or later on your PATH. Antigravity lists its tools as `modellix_web_search` and `modellix_web_fetch`.
 
 #### Cursor
 

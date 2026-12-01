@@ -8,7 +8,7 @@
     "modellix-plugin": "scripts/install.mjs"
   },
   "scripts": {
-    "test": "node ./scripts/run_python_tests.mjs && node --test ./tests/install_package.test.mjs"
+    "test": "node ./scripts/run_python_tests.mjs && node --test ./tests/install_package.test.mjs ./tests/antigravity_web_tools.test.mjs"
   },
   "engines": {
     "node": ">=18.17.0"
