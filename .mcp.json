@@ -11,6 +11,10 @@
     "Modellix Web Tools": {
       "type": "http",
       "url": "https://tool.modellix.ai/mcp"
+    },
+    "Modellix Decision": {
+      "type": "http",
+      "url": "https://tool.modellix.ai/mcp/decision"
     }
   }
 }

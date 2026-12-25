@@ -187,7 +187,7 @@ async function packageMetadata() {
     "plugin.json",
     "mcp.json",
     "skills/modellix-design/SKILL.md",
-    "skills/modellix-image-prompt-engineering/SKILL.md",
+    "skills/modellix-planning/SKILL.md",
   ]) {
     if (!(await exists(path.join(PLUGIN_ROOT, ...required.split("/"))))) {
       throw new Error(`package is missing required plugin content: ${required}`);

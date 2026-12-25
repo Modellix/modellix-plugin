@@ -91,51 +91,11 @@ class RepositoryTests(unittest.TestCase):
             "modellix-moviepy",
         )
         self.assertTrue(
-            (ROOT / "skills/modellix-image-prompt-engineering/SKILL.md").is_file()
+            (ROOT / "skills/modellix-planning/SKILL.md").is_file()
         )
         self.assertEqual(
-            read_json("skills/modellix-image-prompt-engineering/skill.json")["name"],
-            "modellix-image-prompt-engineering",
-        )
-        self.assertTrue((ROOT / "skills/modellix-social-card/SKILL.md").is_file())
-        self.assertEqual(
-            read_json("skills/modellix-social-card/skill.json")["name"],
-            "modellix-social-card",
-        )
-        self.assertTrue((ROOT / "skills/modellix-infographic/SKILL.md").is_file())
-        self.assertEqual(
-            read_json("skills/modellix-infographic/skill.json")["name"],
-            "modellix-infographic",
-        )
-        self.assertTrue((ROOT / "skills/modellix-ecomm-ugc-video/SKILL.md").is_file())
-        self.assertEqual(
-            read_json("skills/modellix-ecomm-ugc-video/skill.json")["name"],
-            "modellix-ecomm-ugc-video",
-        )
-        self.assertTrue((ROOT / "skills/modellix-cover-image/SKILL.md").is_file())
-        self.assertEqual(
-            read_json("skills/modellix-cover-image/skill.json")["name"],
-            "modellix-cover-image",
-        )
-        self.assertTrue((ROOT / "skills/modellix-comic/SKILL.md").is_file())
-        self.assertEqual(
-            read_json("skills/modellix-comic/skill.json")["name"],
-            "modellix-comic",
-        )
-        self.assertTrue((ROOT / "skills/modellix-article-illustrator/SKILL.md").is_file())
-        self.assertEqual(
-            read_json("skills/modellix-article-illustrator/skill.json")["name"],
-            "modellix-article-illustrator",
-        )
-        self.assertTrue((ROOT / "skills/modellix-casting/SKILL.md").is_file())
-        self.assertEqual(
-            read_json("skills/modellix-casting/skill.json")["name"],
-            "modellix-casting",
-        )
-        self.assertTrue((ROOT / "skills/modellix-tvc/SKILL.md").is_file())
-        self.assertEqual(
-            read_json("skills/modellix-tvc/skill.json")["name"],
-            "modellix-tvc",
+            read_json("skills/modellix-planning/skill.json")["name"],
+            "modellix-planning",
         )
 
     def test_mcp_servers_are_named_and_unauthenticated(self):
@@ -143,6 +103,7 @@ class RepositoryTests(unittest.TestCase):
             "Modellix Docs Search": "https://docs.modellix.ai/mcp",
             "Modellix Media Generation": "https://tool.modellix.ai/mcp/media",
             "Modellix Web Tools": "https://tool.modellix.ai/mcp",
+            "Modellix Decision": "https://tool.modellix.ai/mcp/decision",
         }
         for path, transport in (("mcp.json", "streamable-http"), (".mcp.json", "http")):
             mcp = read_json(path)
@@ -163,7 +124,9 @@ class RepositoryTests(unittest.TestCase):
         native = read_json("mcp_config.json")
         self.assertEqual(set(native), {"mcpServers"})
         servers = native["mcpServers"]
-        self.assertEqual(set(servers), {"docs-search", "media-generation", "web-tools"})
+        self.assertEqual(
+            set(servers), {"docs-search", "media-generation", "web-tools", "decision"}
+        )
         self.assertEqual(
             servers["docs-search"], {"url": portable["Modellix Docs Search"]["url"]}
         )
@@ -175,7 +138,10 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(web["command"], "node")
         self.assertEqual(web["args"], [chr(36) + "{PLUGIN_ROOT}/scripts/antigravity_web_tools.mjs"])
         self.assertEqual(web["env"], {"MODELLIX_WEB_TOOLS_AUTHORIZATION": bearer})
-        for server in (media, web):
+        decision = servers["decision"]
+        self.assertEqual(decision["url"], portable["Modellix Decision"]["url"])
+        self.assertEqual(decision["headers"], {"Authorization": bearer})
+        for server in (media, web, decision):
             self.assertEqual(
                 [variable["name"] for variable in server["variables"]],
                 ["MODELLIX_API_KEY"],
@@ -187,17 +153,9 @@ class RepositoryTests(unittest.TestCase):
             {path.name for path in skill_dirs},
             {
                 "modellix-design",
-                "modellix-image-prompt-engineering",
+                "modellix-planning",
                 "modellix-ffmpeg",
                 "modellix-moviepy",
-                "modellix-social-card",
-                "modellix-infographic",
-                "modellix-ecomm-ugc-video",
-                "modellix-cover-image",
-                "modellix-comic",
-                "modellix-article-illustrator",
-                "modellix-casting",
-                "modellix-tvc",
             },
         )
         for skill_dir in skill_dirs:
@@ -224,47 +182,10 @@ class RepositoryTests(unittest.TestCase):
                 self.assertTrue(metadata_lines)
                 self.assertTrue(all(": " in line for line in metadata_lines))
 
-    def test_prompt_skill_is_prompt_only_and_credential_free(self):
-        skill_dir = ROOT / "skills/modellix-image-prompt-engineering"
+    def test_planning_skill_is_prompt_only_and_credential_free(self):
+        skill_dir = ROOT / "skills/modellix-planning"
         text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
-        metadata = read_json("skills/modellix-image-prompt-engineering/skill.json")
-        self.assertNotIn("modellix-cli", text)
-        self.assertNotIn("MODELLIX_API_KEY", text)
-        self.assertTrue(
-            {"primaryCredential", "primaryEnv", "requiredEnv", "env"}.isdisjoint(metadata)
-        )
-        self.assertIn("modellix-design", text)
-        self.assertIn("Do not recommend a model", text)
-        self.assertNotIn("google/nano-banana-2-lite", text)
-        self.assertNotIn("google/nano-banana-2-lite-edit", text)
-
-    def test_social_card_skill_is_prompt_only_and_credential_free(self):
-        text = (ROOT / "skills/modellix-social-card/SKILL.md").read_text(encoding="utf-8")
-        metadata = read_json("skills/modellix-social-card/skill.json")
-        self.assertEqual(metadata["version"], "1.0.0")
-        self.assertTrue(
-            {"primaryCredential", "primaryEnv", "requiredEnv", "env"}.isdisjoint(metadata)
-        )
-        self.assertNotIn("MODELLIX_API_KEY", text)
-        self.assertNotIn("modellix-cli", text)
-        self.assertIn("Do not recommend a model", text)
-        self.assertIn("modellix-design", text)
-
-    def test_infographic_skill_is_prompt_only_and_credential_free(self):
-        text = (ROOT / "skills/modellix-infographic/SKILL.md").read_text(encoding="utf-8")
-        metadata = read_json("skills/modellix-infographic/skill.json")
-        self.assertEqual(metadata["version"], "1.0.0")
-        self.assertTrue(
-            {"primaryCredential", "primaryEnv", "requiredEnv", "env"}.isdisjoint(metadata)
-        )
-        self.assertNotIn("MODELLIX_API_KEY", text)
-        self.assertNotIn("modellix-cli", text)
-        self.assertIn("Do not recommend a model", text)
-        self.assertIn("modellix-design", text)
-
-    def test_ecomm_ugc_video_skill_is_prompt_only_and_credential_free(self):
-        text = (ROOT / "skills/modellix-ecomm-ugc-video/SKILL.md").read_text(encoding="utf-8")
-        metadata = read_json("skills/modellix-ecomm-ugc-video/skill.json")
+        metadata = read_json("skills/modellix-planning/skill.json")
         self.assertEqual(metadata["version"], "1.0.0")
         self.assertTrue(
             {"primaryCredential", "primaryEnv", "requiredEnv", "env"}.isdisjoint(metadata)
@@ -274,55 +195,25 @@ class RepositoryTests(unittest.TestCase):
         self.assertIn("Do not recommend a model", text)
         self.assertIn("modellix-design", text)
         self.assertIn("modellix-ffmpeg", text)
-
-    def test_cover_image_skill_is_prompt_only_and_credential_free(self):
-        text = (ROOT / "skills/modellix-cover-image/SKILL.md").read_text(encoding="utf-8")
-        metadata = read_json("skills/modellix-cover-image/skill.json")
-        self.assertEqual(metadata["version"], "1.0.0")
-        self.assertTrue(
-            {"primaryCredential", "primaryEnv", "requiredEnv", "env"}.isdisjoint(metadata)
+        modes = (
+            "prompt-engineering",
+            "social-card",
+            "cover-image",
+            "article-illustrator",
+            "infographic",
+            "casting",
+            "comic",
+            "ecomm-ugc-video",
+            "tvc",
         )
-        self.assertNotIn("MODELLIX_API_KEY", text)
-        self.assertNotIn("modellix-cli", text)
-        self.assertIn("Do not recommend a model", text)
-        self.assertIn("modellix-design", text)
-
-    def test_comic_skill_is_prompt_only_and_credential_free(self):
-        text = (ROOT / "skills/modellix-comic/SKILL.md").read_text(encoding="utf-8")
-        metadata = read_json("skills/modellix-comic/skill.json")
-        self.assertEqual(metadata["version"], "1.0.0")
-        self.assertTrue(
-            {"primaryCredential", "primaryEnv", "requiredEnv", "env"}.isdisjoint(metadata)
-        )
-        self.assertNotIn("MODELLIX_API_KEY", text)
-        self.assertNotIn("modellix-cli", text)
-        self.assertIn("Do not recommend a model", text)
-        self.assertIn("modellix-design", text)
-
-    def test_article_illustrator_skill_is_prompt_only_and_credential_free(self):
-        text = (ROOT / "skills/modellix-article-illustrator/SKILL.md").read_text(encoding="utf-8")
-        metadata = read_json("skills/modellix-article-illustrator/skill.json")
-        self.assertEqual(metadata["version"], "1.0.0")
-        self.assertTrue(
-            {"primaryCredential", "primaryEnv", "requiredEnv", "env"}.isdisjoint(metadata)
-        )
-        self.assertNotIn("MODELLIX_API_KEY", text)
-        self.assertNotIn("modellix-cli", text)
-        self.assertIn("Do not recommend a model", text)
-        self.assertIn("modellix-design", text)
-
-    def test_casting_skill_is_prompt_only_and_credential_free(self):
-        text = (ROOT / "skills/modellix-casting/SKILL.md").read_text(encoding="utf-8")
-        metadata = read_json("skills/modellix-casting/skill.json")
-        self.assertEqual(metadata["version"], "1.0.0")
-        self.assertTrue(
-            {"primaryCredential", "primaryEnv", "requiredEnv", "env"}.isdisjoint(metadata)
-        )
-        self.assertNotIn("MODELLIX_API_KEY", text)
-        self.assertNotIn("modellix-cli", text)
-        self.assertIn("Do not recommend a model", text)
-        self.assertIn("modellix-design", text)
-        examples = ROOT / "skills/modellix-casting/references/examples"
+        for mode in modes:
+            guide = skill_dir / "references" / mode / "GUIDE.md"
+            with self.subTest(mode=mode):
+                self.assertTrue(guide.is_file(), guide)
+                guide_text = guide.read_text(encoding="utf-8")
+                self.assertNotIn("MODELLIX_API_KEY", guide_text)
+                self.assertNotIn("modellix-cli", guide_text)
+        examples = skill_dir / "references/casting/examples"
         for name in (
             "studio-board-suit.webp",
             "studio-board-knit.webp",
@@ -330,19 +221,9 @@ class RepositoryTests(unittest.TestCase):
             "studio-board-blazer.webp",
         ):
             self.assertTrue((examples / name).is_file(), name)
-
-    def test_tvc_skill_is_prompt_only_and_credential_free(self):
-        text = (ROOT / "skills/modellix-tvc/SKILL.md").read_text(encoding="utf-8")
-        metadata = read_json("skills/modellix-tvc/skill.json")
-        self.assertEqual(metadata["version"], "1.0.0")
-        self.assertTrue(
-            {"primaryCredential", "primaryEnv", "requiredEnv", "env"}.isdisjoint(metadata)
-        )
-        self.assertNotIn("MODELLIX_API_KEY", text)
-        self.assertNotIn("modellix-cli", text)
-        self.assertIn("Do not recommend a model", text)
-        self.assertIn("modellix-design", text)
-        self.assertIn("modellix-ffmpeg", text)
+        evals = read_json("skills/modellix-planning/evals/evals.json")
+        eval_modes = {item["mode"] for item in evals["evals"]}
+        self.assertTrue(set(modes).issubset(eval_modes))
 
     def test_ffmpeg_skill_is_local_and_credential_free(self):
         text = (ROOT / "skills/modellix-ffmpeg/SKILL.md").read_text(encoding="utf-8")
@@ -377,17 +258,9 @@ class RepositoryTests(unittest.TestCase):
         for host in (".opencode", ".pi"):
             for skill_name in (
                 "modellix-design",
-                "modellix-image-prompt-engineering",
+                "modellix-planning",
                 "modellix-ffmpeg",
                 "modellix-moviepy",
-                "modellix-social-card",
-                "modellix-infographic",
-                "modellix-ecomm-ugc-video",
-                "modellix-cover-image",
-                "modellix-comic",
-                "modellix-article-illustrator",
-                "modellix-casting",
-                "modellix-tvc",
             ):
                 path = ROOT / host / "skills" / skill_name
                 with self.subTest(host=host, skill=skill_name):
@@ -455,14 +328,14 @@ class RepositoryTests(unittest.TestCase):
     def test_commands_have_frontmatter_and_paid_guards(self):
         command_paths = sorted((ROOT / "commands").glob("*.md"))
         self.assertEqual({p.stem for p in command_paths}, {
-            "audio", "article-illustrator", "casting", "comic", "cover-image", "doctor", "download", "ecomm-ugc-video", "image", "infographic", "models", "prompt", "social-card", "tasks", "tvc", "video"
+            "audio", "doctor", "download", "image", "models", "plan", "tasks", "video"
         })
         for path in command_paths:
             text = path.read_text(encoding="utf-8")
             self.assertTrue(text.startswith("---\n"), path)
             frontmatter = text.split("---", 2)[1]
             self.assertIn("description:", frontmatter)
-            if path.stem in {"audio", "article-illustrator", "casting", "comic", "cover-image", "ecomm-ugc-video", "image", "infographic", "prompt", "social-card", "tvc", "video"}:
+            if path.stem in {"audio", "image", "plan", "video"}:
                 self.assertIn("disable-model-invocation: true", frontmatter)
 
     def test_repository_does_not_ship_maintainer_agent_hooks(self):

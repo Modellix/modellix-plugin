@@ -3,6 +3,17 @@
 All notable changes to this project are documented here. The format loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions use [Semantic Versioning](https://semver.org/).
 
+## [4.16.0] - 2026-12-25
+
+### Added
+
+- Declare Modellix Decision MCP in `mcp.json`, `.mcp.json`, and `mcp_config.json` without hardcoded auth headers. The stateless server at `https://tool.modellix.ai/mcp/decision` exposes `modellix_decision` for System One models (`POST /v1/systemone`). The host attaches the API key.
+
+### Changed
+
+- Consolidate the 9 planning-only skills (`modellix-image-prompt-engineering`, `modellix-social-card`, `modellix-infographic`, `modellix-ecomm-ugc-video`, `modellix-cover-image`, `modellix-comic`, `modellix-article-illustrator`, `modellix-casting`, `modellix-tvc`) into a single progressive-disclosure skill `skills/modellix-planning/` with per-scenario guides under `references/<mode>/GUIDE.md`.
+- Consolidate the 9 planning slash commands into `commands/plan.md` (`/modellix:plan`), keeping total commands at 8 and total top-level skills at 4 (`modellix-design`, `modellix-planning`, `modellix-ffmpeg`, `modellix-moviepy`).
+
 ## [4.15.0] - 2026-12-01
 
 ### Added

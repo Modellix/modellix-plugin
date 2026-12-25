@@ -47,7 +47,7 @@ test("portable install materializes the complete plugin without repository files
     assert.equal(packageManifest.name, "@modellix/modellix-plugin");
     await readFile(path.join(target, "skills", "modellix-design", "SKILL.md"), "utf8");
     await readFile(
-      path.join(target, "skills", "modellix-image-prompt-engineering", "SKILL.md"),
+      path.join(target, "skills", "modellix-planning", "SKILL.md"),
       "utf8",
     );
     await readFile(path.join(target, "skills", "modellix-ffmpeg", "SKILL.md"), "utf8");

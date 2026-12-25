@@ -21,6 +21,7 @@ The latest released version receives security fixes. Please update before report
 - Result downloads may connect to the HTTPS resource hosts returned by the Modellix API, including `file.modellix.ai`. Generated results are retained for about seven days; save required outputs promptly.
 - Modellix Docs Search connects only to `https://docs.modellix.ai/mcp` for documentation search and reading. It does not receive the Modellix API key and cannot submit paid tasks.
 - Modellix Web Tools connects to `https://tool.modellix.ai/mcp` to search the public web and fetch public URLs (`modellix-ai/web-search`, `modellix-ai/web-fetch`). Calls are billed. It receives the API key only from the host's `Authorization` header. The manifests do not contain that header.
+- Modellix Decision connects to `https://tool.modellix.ai/mcp/decision` to call Modellix Decision System One models (`modellix_decision`). Underlying `POST /v1/systemone` calls are billed. It receives the API key only from the host's `Authorization` header. The manifests do not contain that header.
 - This plugin adds no analytics or unrelated network requests. See the [Modellix Privacy Policy](https://www.modellix.ai/privacy) for the service-level policy.
 
 ## Local state

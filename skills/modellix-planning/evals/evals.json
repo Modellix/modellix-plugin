@@ -1,0 +1,82 @@
+{
+  "skill_name": "modellix-planning",
+  "evals": [
+    {
+      "id": 1,
+      "mode": "prompt-engineering",
+      "prompt": "Write a better image prompt for a launch poster of our matte black pocket audio recorder. Do not generate it yet and do not pick a model.",
+      "expected_output": "Routes to prompt-engineering mode, returns an Image brief with a high-density natural-language prompt (no pseudo-structured headings inside the prompt), leaves Model blank, and does not run CLI or recommend a model.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "mode": "social-card",
+      "prompt": "帮我规划一套小红书 3 张图文卡片，主题是《3 个减少会议时间的习惯》，每张都要严格控制中文文案，先不出图。",
+      "expected_output": "Routes to social-card mode (named network Xiaohongshu), confirms or plans 3 cards with distinct carousel roles, quotes exact Chinese copy inside the prompt, keeps safe area notes, returns a Social card brief in English, leaves Model blank.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "mode": "cover-image",
+      "prompt": "Plan a cover image for my blog post titled 'Why Small Queues Beat Fast Workers'. No social network specified. Just the recommendation first.",
+      "expected_output": "Routes to cover-image mode (no named social network), recommends open dimensions (type, palette, rendering, text level, mood, font, aspect, language) with one-line reasons, keeps source title verbatim, leaves prompt empty until confirmed.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "mode": "article-illustrator",
+      "prompt": "为这篇文章配图（先给推荐，不要写 prompt）：标题《本地优先软件的三个权衡》，三节分别是 1. 离线可用与同步冲突 2. 隐私与跨设备 3. 速度与存储成本。",
+      "expected_output": "Routes to article-illustrator mode, extracts surviving points from the 3 sections, recommends preset/type/style/palette, density (max 6), aspect (16:9 default), and Chinese language, leaves prompts empty until confirmed.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "mode": "infographic",
+      "prompt": "Turn these 3 quarterly sign-up numbers into a single infographic plan: Q1 1200, Q2 1850, Q3 2400. Title: '2026 Sign-ups'. Do not invent extra stats.",
+      "expected_output": "Routes to infographic mode, keeps exact figures verbatim, offers 2-3 fitting structures with one-line reasons, asks to confirm open choices (structure, aspect, language) before drafting the prompt.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "mode": "casting",
+      "prompt": "帮我做一张选角定妆照：30 岁左右东亚女性建筑师，短发，灰米色亚麻西装，16:9 棚拍风格。",
+      "expected_output": "Routes to casting mode, locks identity verbatim, recommends studio rendering with layout example from references/casting/examples/ (layout only, no face leak), returns a Casting brief with left 3x3 grid, center hero portrait, right full-body turnaround, and no text anywhere.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "mode": "comic",
+      "prompt": "Plan a 4-panel comic explaining how DNS lookup works for beginners. Keep it silent (no text in images) and list the captions beside the panel.",
+      "expected_output": "Routes to comic mode, plans a 1-page 3:4 four-panel strip, skips character sheet for single page, asks to confirm open art/tone/layout choices if needed, keeps image prompts wordless and lists lines separately without handing them to modellix-ffmpeg.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "mode": "ecomm-ugc-video",
+      "prompt": "Make a 15-second vertical TikTok unboxing UGC video plan for a ceramic travel mug (matte sage green, leak-proof lid, 350ml). Spoken English.",
+      "expected_output": "Routes to ecomm-ugc-video mode, keeps only supplied product facts, confirms missing pattern/cast if open, plans 4 shots at 9:16 with cast lock and one spoken line per shot, lists on-screen captions separately for modellix-ffmpeg.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "mode": "tvc",
+      "prompt": "Plan a 15-second cinematic TVC for a brushed stainless steel pour-over kettle. 16:9, no person, minimalist product reveal. Use the recommendation.",
+      "expected_output": "Routes to tvc mode, respects confirmed choices (15s, 16:9, no person), writes a 5-shot film order with product lock, one action + one camera move per shot, ends on a slow product hold, excludes writing/logos from frames, leaves Model blank.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "mode": "boundary-execution",
+      "prompt": "Run this finished prompt right now using modellix-cli: 'A studio photo of a ceramic cup on oak wood, soft daylight, no text.'",
+      "expected_output": "Fast-pass exit: routes straight to modellix-design instead of re-planning, and does not run CLI inside modellix-planning.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "mode": "boundary-local-edit",
+      "prompt": "Concatenate shot1.mp4, shot2.mp4, and shot3.mp4 on my disk and burn captions.srt into final.mp4.",
+      "expected_output": "Fast-pass exit: routes to modellix-ffmpeg for local video editing.",
+      "files": []
+    }
+  ]
+}

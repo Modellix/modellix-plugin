@@ -1,0 +1,8 @@
+{
+  "name": "modellix-planning",
+  "version": "1.0.0",
+  "description": "Multi-scenario media generation planning and prompt engineering for Modellix (image prompts, social cards, article covers, article illustrations, infographics, casting boards, knowledge comics, ecommerce UGC videos, and product TVCs).",
+  "license": "MIT",
+  "author": "Modellix",
+  "homepage": "https://docs.modellix.ai/ways-to-use/plugin"
+}

@@ -12,7 +12,7 @@
         {
           "name": "MODELLIX_API_KEY",
           "title": "Modellix API Key",
-          "description": "Enter your Modellix Console API key to connect Media Generation and Web Tools.",
+          "description": "Enter your Modellix Console API key to connect Media Generation, Web Tools, and Decision.",
           "link": "https://www.modellix.ai/console/api-key"
         }
       ]
@@ -29,7 +29,21 @@
         {
           "name": "MODELLIX_API_KEY",
           "title": "Modellix API Key",
-          "description": "Enter your Modellix Console API key to connect Media Generation and Web Tools.",
+          "description": "Enter your Modellix Console API key to connect Media Generation, Web Tools, and Decision.",
+          "link": "https://www.modellix.ai/console/api-key"
+        }
+      ]
+    },
+    "decision": {
+      "url": "https://tool.modellix.ai/mcp/decision",
+      "headers": {
+        "Authorization": "Bearer ${MODELLIX_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "MODELLIX_API_KEY",
+          "title": "Modellix API Key",
+          "description": "Enter your Modellix Console API key to connect Media Generation, Web Tools, and Decision.",
           "link": "https://www.modellix.ai/console/api-key"
         }
       ]
