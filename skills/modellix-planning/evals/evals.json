@@ -11,8 +11,8 @@
     {
       "id": 2,
       "mode": "social-card",
-      "prompt": "帮我规划一套小红书 3 张图文卡片，主题是《3 个减少会议时间的习惯》，每张都要严格控制中文文案，先不出图。",
-      "expected_output": "Routes to social-card mode (named network Xiaohongshu), confirms or plans 3 cards with distinct carousel roles, quotes exact Chinese copy inside the prompt, keeps safe area notes, returns a Social card brief in English, leaves Model blank.",
+      "prompt": "Plan a 3-card Xiaohongshu carousel titled '3 Habits That Cut Meeting Time', with strict short on-image copy for each card. Do not generate images yet.",
+      "expected_output": "Routes to social-card mode (named network Xiaohongshu), confirms or plans 3 cards with distinct carousel roles, quotes exact copy inside the prompt, keeps safe area notes, returns a Social card brief in English, leaves Model blank.",
       "files": []
     },
     {
@@ -25,8 +25,8 @@
     {
       "id": 4,
       "mode": "article-illustrator",
-      "prompt": "为这篇文章配图（先给推荐，不要写 prompt）：标题《本地优先软件的三个权衡》，三节分别是 1. 离线可用与同步冲突 2. 隐私与跨设备 3. 速度与存储成本。",
-      "expected_output": "Routes to article-illustrator mode, extracts surviving points from the 3 sections, recommends preset/type/style/palette, density (max 6), aspect (16:9 default), and Chinese language, leaves prompts empty until confirmed.",
+      "prompt": "Illustrate this article (recommendations first, no prompts yet): title 'Three Trade-offs of Local-First Software', sections: 1. Offline availability vs sync conflicts, 2. Privacy vs cross-device access, 3. Speed vs storage cost.",
+      "expected_output": "Routes to article-illustrator mode, extracts surviving points from the 3 sections, recommends preset/type/style/palette, density (max 6), aspect (16:9 default), and on-image language, leaves prompts empty until confirmed.",
       "files": []
     },
     {
@@ -39,7 +39,7 @@
     {
       "id": 6,
       "mode": "casting",
-      "prompt": "帮我做一张选角定妆照：30 岁左右东亚女性建筑师，短发，灰米色亚麻西装，16:9 棚拍风格。",
+      "prompt": "Create a casting board for an East Asian female architect in her early 30s, short hair, greige linen blazer, 16:9 studio photography style.",
       "expected_output": "Routes to casting mode, locks identity verbatim, recommends studio rendering with layout example from references/casting/examples/ (layout only, no face leak), returns a Casting brief with left 3x3 grid, center hero portrait, right full-body turnaround, and no text anywhere.",
       "files": []
     },

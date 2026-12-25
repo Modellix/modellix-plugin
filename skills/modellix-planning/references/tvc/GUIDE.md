@@ -1,7 +1,7 @@
 # TVC Guide (`tvc`)
 
 Use this mode when the user wants a cinematic product commercial, brand film, or
-polished 15s/30s spot (商品广告片 / TVC) for any product category.
+polished 15s/30s spot (product commercial or brand film) for any product category.
 
 Ask once for the product when the user names the format without the item. Do not
 invent a product, price, slogan, rating, or efficacy claim.

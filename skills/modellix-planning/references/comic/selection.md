@@ -10,7 +10,7 @@ Compatibility is a recommendation. If the user asks for a weaker pairing, use it
 | --- | --- |
 | Tutorial, how-to, programming, a technical explanation | preset `ohmsha` |
 | Psychology, self-help, a business idea told as a story, personal growth | preset `concept-story` |
-| A fable, a parable, a one-beat insight, 四格 | preset `four-panel` |
+| A fable, a parable, a one-beat insight, four-panel strip | preset `four-panel` |
 | Martial arts, wuxia, xianxia, when the user asked for that comic | preset `wuxia` |
 | Romance or school-life feelings, when the user asked for that comic | preset `shoujo` |
 | Biography, a balanced life story | `ligne-claire` + `neutral` + `mixed` |

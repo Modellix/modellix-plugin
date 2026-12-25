@@ -1,6 +1,6 @@
 ---
 name: modellix-planning
-description: Plan high-density prompts, visual briefs, storyboards, and shot lists for Modellix media generation across scenarios. Use this skill whenever the user wants help planning or engineering prompts for a poster, banner, product shot, packaging concept, UI mockup, icon/sprite set, image edit, social card/thumbnail/carousel (Xiaohongshu, WeChat, Weibo, Douyin, Bilibili, X, Instagram, LinkedIn, YouTube, TikTok, etc.), article/blog/newsletter cover (文章封面/封面图), in-article illustration set (为文章配图), infographic or visual summary (信息图/可视化总结), casting board or turnaround lookbook (选角图/定妆照), knowledge/educational/biography/four-panel comic (知识漫画/四格漫画), vertical ecommerce UGC video (带货口播/unboxing/try-on), or cinematic product TVC/brand film (商品广告片/TVC). Route to the matching scenario guide, confirm open choices before drafting prompts, then hand execution to modellix-design. Skip requests that already supply a finished prompt and only want it run, CLI/auth/task/download troubleshooting, and edits of files already on disk.
+description: Plan high-density prompts, visual briefs, storyboards, and shot lists for Modellix media generation across scenarios. Use this skill whenever the user wants help planning or engineering prompts for a poster, banner, product shot, packaging concept, UI mockup, icon/sprite set, image edit, social card/thumbnail/carousel (Xiaohongshu, WeChat, Weibo, Douyin, Bilibili, X, Instagram, LinkedIn, YouTube, TikTok, etc.), article/blog/newsletter cover, in-article illustration set, infographic or visual summary, casting board or turnaround lookbook, knowledge/educational/biography/four-panel comic, vertical ecommerce UGC video (talking-head/unboxing/try-on), or cinematic product TVC/brand film. Route to the matching scenario guide, confirm open choices before drafting prompts, then hand execution to modellix-design. Skip requests that already supply a finished prompt and only want it run, CLI/auth/task/download troubleshooting, and edits of files already on disk.
 license: MIT
 compatibility: No external tools required; pairs with the modellix-design skill for generation execution, and with modellix-ffmpeg or modellix-moviepy for local video post-production after shots are downloaded.
 metadata:
@@ -63,13 +63,13 @@ Pick the single best mode from the table below, then read **only** that mode's
 |---|---|---|---|---|
 | `prompt-engineering` | Poster, banner, product shot, packaging, UI mockup, icon/card/sprite grid, single illustration, T2I/I2I prompt rewrite or edit | `references/prompt-engineering/GUIDE.md` | `Image brief` | `modellix-design` |
 | `social-card` | Named social network card, cover, thumbnail, or carousel (Xiaohongshu, WeChat, Weibo, Douyin, Bilibili, X, Instagram, LinkedIn, YouTube, TikTok, etc.) | `references/social-card/GUIDE.md` | `Social card brief` | `modellix-design` |
-| `cover-image` | One article, blog, essay, or newsletter cover with no named social network (文章封面 / 封面图) | `references/cover-image/GUIDE.md` | `Cover brief` | `modellix-design` |
-| `article-illustrator` | Set of illustrations placed through an article, post, or newsletter (为文章配图) | `references/article-illustrator/GUIDE.md` | `Article illustration brief` | `modellix-design` (in order) |
-| `infographic` | Single structured infographic, visual summary, comparison, sequence, funnel, cycle, layers, hub, or metric board (信息图 / 可视化总结) | `references/infographic/GUIDE.md` | `Infographic brief` | `modellix-design` |
-| `casting` | Casting sheet, talent board, turnaround lookbook (选角图 / 定妆照) | `references/casting/GUIDE.md` | `Casting brief` | `modellix-design` |
-| `comic` | Knowledge, educational, biography, tutorial, concept comic, or four-panel strip (知识漫画 / 教育漫画 / 四格漫画) | `references/comic/GUIDE.md` | `Comic brief` | `modellix-design` (sheet → cover → pages) |
-| `ecomm-ugc-video` | Vertical phone-style ecommerce review, talking-head, unboxing, try-on, haul, listicle, shop ad (带货口播 / UGC) | `references/ecomm-ugc-video/GUIDE.md` | `Ecomm UGC brief` | `modellix-design` → `modellix-ffmpeg` |
-| `tvc` | Cinematic product commercial, brand film, 15s/30s spot (商品广告片 / TVC) | `references/tvc/GUIDE.md` | `TVC brief` | `modellix-design` → `modellix-ffmpeg` / `modellix-moviepy` |
+| `cover-image` | One article, blog, essay, or newsletter cover with no named social network | `references/cover-image/GUIDE.md` | `Cover brief` | `modellix-design` |
+| `article-illustrator` | Set of illustrations placed through an article, post, or newsletter | `references/article-illustrator/GUIDE.md` | `Article illustration brief` | `modellix-design` (in order) |
+| `infographic` | Single structured infographic, visual summary, comparison, sequence, funnel, cycle, layers, hub, or metric board | `references/infographic/GUIDE.md` | `Infographic brief` | `modellix-design` |
+| `casting` | Casting sheet, talent board, turnaround lookbook | `references/casting/GUIDE.md` | `Casting brief` | `modellix-design` |
+| `comic` | Knowledge, educational, biography, tutorial, concept comic, or four-panel strip | `references/comic/GUIDE.md` | `Comic brief` | `modellix-design` (sheet → cover → pages) |
+| `ecomm-ugc-video` | Vertical phone-style ecommerce review, talking-head, unboxing, try-on, haul, listicle, shop ad | `references/ecomm-ugc-video/GUIDE.md` | `Ecomm UGC brief` | `modellix-design` → `modellix-ffmpeg` |
+| `tvc` | Cinematic product commercial, brand film, 15s/30s spot | `references/tvc/GUIDE.md` | `TVC brief` | `modellix-design` → `modellix-ffmpeg` / `modellix-moviepy` |
 
 ### Disambiguation rules
 
@@ -90,7 +90,7 @@ When two scenarios could both match, apply these precedence rules:
    3×3 expression grid + full-body turnaround board belongs to `casting`; a
    custom icon/card/pose/sprite grid belongs to `prompt-engineering`.
 5. **Creator UGC vs cinematic commercial**: a phone-filmed review, unboxing,
-   try-on, or 口播 ad belongs to `ecomm-ugc-video`; a polished brand film or TVC
+   try-on, or talking-head ad belongs to `ecomm-ugc-video`; a polished brand film or TVC
    belongs to `tvc`.
 6. **Already-supplied source rule**: if the user names a format with no source
    or title at all, ask once for the source before proposing options. When a

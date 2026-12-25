@@ -2,7 +2,7 @@
 
 Use this mode when the user wants a vertical creator-style ecommerce video that
 feels phone-filmed: talking-head review, unboxing, try-on, haul, listicle, or
-TikTok/Reels/Shorts shop ad (带货口播 / UGC).
+TikTok/Reels/Shorts shop ad.
 
 Ask once for the product when the user names the format without the item. Do not
 invent a product, price, review count, wear-time, or performance/medical claim.

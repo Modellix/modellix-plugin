@@ -1,7 +1,7 @@
 # Article Illustrator Guide (`article-illustrator`)
 
 Use this mode when the user wants **several** pictures placed through an article,
-blog post, essay, or newsletter (为文章配图). One picture inside that set may be
+blog post, essay, or newsletter. One picture inside that set may be
 an infographic, scene, or diagram; the set stays in this mode.
 
 Ask once for the article when the user names the format without the source. Do

@@ -2,7 +2,7 @@
 
 Use this mode when the user wants **one** image that explains a source: a
 comparison, sequence, funnel, cycle, stack of layers, hub, metric board, or set
-of peer modules (信息图 / 可视化总结).
+of peer modules.
 
 Ask once for the source when the user names the format without content. Do not
 invent facts or statistics.

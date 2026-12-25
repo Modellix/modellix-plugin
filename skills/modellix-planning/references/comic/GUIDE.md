@@ -1,8 +1,7 @@
 # Comic Guide (`comic`)
 
 Use this mode when the user wants a knowledge comic, educational comic,
-biography comic, tutorial comic, concept story, or four-panel strip (知识漫画 /
-教育漫画 / 传记漫画 / 四格漫画).
+biography comic, tutorial comic, concept story, or four-panel strip.
 
 Ask once for the source when the user names the format without the subject. Do
 not invent a title, date, quotation, or statistic.

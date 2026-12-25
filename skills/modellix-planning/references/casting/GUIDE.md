@@ -1,8 +1,8 @@
 # Casting Guide (`casting`)
 
 Use this mode when the user wants one board showing the same character as a hero
-portrait, a 3×3 expression grid, and a full-body turnaround (选角图 / 定妆照 /
-casting sheet / talent board / turnaround lookbook).
+portrait, a 3×3 expression grid, and a full-body turnaround (casting sheet,
+talent board, or turnaround lookbook).
 
 Ask once for the character when the user names the format without the person.
 Do not invent a name, age, or costume to fill an empty request.
